@@ -3,5 +3,8 @@ dist
 .DS_Store
 *.vscode
 build
+coverage
 .env
+.env.local
+.env.*.local
 src/config.production.js

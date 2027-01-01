@@ -33,6 +33,22 @@ To configure LeetSync, follow these steps:
 4. Select the repository you want to sync your submissions to.
 5. Start solving some problems
 
+## Building From Source & OAuth Configuration
+
+To build this fork locally instead of installing from the Chrome Web Store:
+
+1. Install dependencies with `npm ci`.
+2. Copy `src/config.example.js` to `src/config.production.js` (this file is gitignored and must not be committed).
+3. Register your own GitHub OAuth App with the Authorization callback URL set to `https://github.com/?referrer=leetsync`, and populate `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, and `GITHUB_REDIRECT_URI` in `src/config.production.js`.
+4. Run `npm run build` (uses standard CRA/CRACO compilation).
+5. Open `chrome://extensions/`, enable Developer mode, click **Load unpacked**, and select the generated `build/` directory.
+
+Notes:
+
+- Official LeetSync production OAuth credentials are maintainer-owned and are not included in this repository. This fork's OAuth changes have been tested with a personal test GitHub OAuth app and controlled HTTP 302 reproduction; compatibility with the official production OAuth app has not been verified.
+- Because LeetSync is a client-side browser extension, any OAuth client secret bundled into the built extension cannot be treated as confidential.
+- For this fork's OAuth callback interception to observe redirects before navigation completes, the manifest requests host permission for `https://github.com/*` and removes the legacy `authorize-github` content script.
+
 ## Usage
 
 To use LeetSync, follow these steps:
